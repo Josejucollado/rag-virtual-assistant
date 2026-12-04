@@ -4,30 +4,24 @@
 ![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-Since I started Computer Science degree, I have been interested in the
-application of Artificial Intelligence to solve educational problems, and RAG
-(Retrieval-Augmented Generation) has emerged as a powerful technique for
-building intelligent tutoring systems. This project is the culmination of my
-learning and research in this area, and I am excited to share it with you.
+Since I started my Computer Science degree, I have been interested in the application of Artificial Intelligence to solve educational problems, and RAG (Retrieval-Augmented Generation) has emerged as a powerful technique for building intelligent tutoring systems. This project is the culmination of my learning and research in this area, and I am excited to share it with you.
 
-I started working on it during my Icaro grand during 3 months.
-At first I thought it was a really straight forward project but i was totally wrong,
-when i dived deeper and deeper into the RAG system, i realized that there were many things to consider.
-So i didn't stop my research on my own until I had the chance to continue the project with my final degree project (TFG).
+I started working on it during my Icaro grant during 3 months. At first I thought it was a really straightforward project but i was totally wrong, when i dived deeper and deeper into the RAG system, i realized that there were many things to consider. So i didn't stop my research on my own until I had the chance to continue the project with my final degree project (TFG).
+
 
 # Overview 
 
-The RAG (Retrieval-Augmented Generation) system is a good method to have a question answering chatbot in which we can ingest documents and ask questions about them in a close and private enviroment.
+The RAG (Retrieval-Augmented Generation) system is a good method to have a question answering chatbot in which we can ingest documents and ask questions about them in a closed and private environment.
 
 The main advantages we get with this approach are the following:
 
-- We have complete contro over the different pieces that composes our pipeline.
-- The system is compleately isolated, which is really useful for sensitive data.
+- We have complete control over the different pieces that compose our pipeline.
+- The system is completely isolated, which is really useful for sensitive data.
 - We have complete traceability of the answers thanks to the citations.
-- RAG prevents hallucinations thanks to chat templates and prompt enginnering.
+- RAG prevents hallucinations thanks to chat templates and prompt engineering.
 - It can be fine-tuned for any corpus of documents, so it's completely customizable.
 
-Although we tested out many frameworks such us LlamaIndex, we decided to use **LangChain** as our main framework given its versatility.
+Although we tested out many frameworks such as LlamaIndex, we decided to use LangChain as our main framework given its versatility.
 
 # How to use the project
 

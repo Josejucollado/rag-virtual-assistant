@@ -10,6 +10,7 @@ orden que sigue `cli/chat.py` en la terminal.
 from __future__ import annotations
 
 import hashlib
+import inspect
 import json
 import time
 from contextlib import asynccontextmanager
@@ -76,13 +77,25 @@ async def ciclo_de_vida(app: FastAPI):
     yield
 
 
-app = FastAPI(
-    title="RAG · Sistemas Operativos",
-    description="Interfaz web del sistema RAG sobre la documentación de la asignatura.",
-    lifespan=ciclo_de_vida,
-    docs_url="/api/docs",
-    openapi_url="/api/openapi.json",
-)
+# La app no usa OpenTelemetry, y la telemetría nativa de FastAPI (>=0.142)
+# falla con versiones de `opentelemetry-api` donde `_logs.get_logger` sólo
+# admite argumentos opcionales por nombre. Sólo se pasa `telemetry` si la
+# versión instalada de FastAPI lo acepta (el mínimo en requirements es 0.115).
+_opciones_fastapi: dict = {
+    "title": "RAG · Sistemas Operativos",
+    "description": "Interfaz web del sistema RAG sobre la documentación de la asignatura.",
+    "lifespan": ciclo_de_vida,
+    "docs_url": "/api/docs",
+    "openapi_url": "/api/openapi.json",
+}
+if "telemetry" in inspect.signature(FastAPI.__init__).parameters:
+    _opciones_fastapi["telemetry"] = {
+        "tracing": False,
+        "metrics": False,
+        "logs": False,
+    }
+
+app = FastAPI(**_opciones_fastapi)
 
 
 # ── Estado ────────────────────────────────────────────────────────────────────

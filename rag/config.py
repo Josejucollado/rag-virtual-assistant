@@ -28,6 +28,7 @@ que corre en local es el cross-encoder del reranker.
 from __future__ import annotations
 
 import os
+import sys
 import unicodedata
 import warnings
 from dataclasses import dataclass
@@ -45,6 +46,22 @@ load_dotenv(override=True)
 # enlazar), y el aviso sólo ensucia la salida de cada orden.
 warnings.filterwarnings("ignore", message=".*symlinks.*")
 os.environ.setdefault("LANGSMITH_TRACING", "false")
+
+# En Windows, extensiones nativas en Rust (chromadb_rust_bindings) necesitan
+# MSVCP140.dll y VCRUNTIME140_1.dll. Si no están instaladas a nivel de sistema
+# en System32, se resuelven desde el Python base o librerías empaquetadas (sklearn).
+if sys.platform == "win32" and hasattr(os, "add_dll_directory"):
+    if os.path.isdir(sys.base_prefix):
+        try:
+            os.add_dll_directory(sys.base_prefix)
+        except OSError:
+            pass
+    _sklearn_libs = Path(sys.prefix) / "Lib" / "site-packages" / "sklearn" / ".libs"
+    if _sklearn_libs.is_dir():
+        try:
+            os.add_dll_directory(str(_sklearn_libs))
+        except OSError:
+            pass
 
 
 # ── Rutas ─────────────────────────────────────────────────────────────────────
